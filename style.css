@@ -1,0 +1,160 @@
+:root {
+    --primary: #2c3e50;
+    --accent: #d9534f;
+    --success: #28a745;
+    --info: #007bff;
+    --bg-body: #f8f9fa;
+    --warning: #fff3cd;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-body);
+    margin: 0; padding: 0;
+    color: var(--primary);
+}
+
+.container { max-width: 650px; margin: 0 auto; padding: 20px; }
+
+/* Grid e Botões de Seleção Inicial */
+.grid-botoes { 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 12px; 
+    margin-bottom: 20px; 
+}
+
+.btn-animal {
+    background: white; border: 2px solid transparent; border-radius: 15px;
+    padding: 15px; cursor: pointer; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; align-items: center; transition: 0.3s;
+}
+
+.btn-animal:hover { border-color: var(--info); transform: translateY(-3px); }
+.btn-animal .emoji { font-size: 2rem; }
+.btn-animal .label { font-size: 0.8rem; font-weight: bold; margin-top: 5px; }
+
+/* Botão de Dúvida (Abaixo do Grid) */
+.btn-duvida-full {
+    width: 100%;
+    padding: 15px;
+    background: #6c757d;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 20px;
+}
+.btn-duvida-full:hover { background: #5a6268; }
+
+/* Painel de Dicas de Identificação */
+#painel-dicas {
+    background-color: white;
+    border: 2px solid var(--info);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: var(--shadow);
+    animation: fadeIn 0.5s ease-out;
+}
+
+#conteudo-dicas h3 { color: var(--info); margin-top: 0; }
+#conteudo-dicas ul { padding-left: 20px; line-height: 1.6; }
+
+/* Botão Confirmar Busca (Dentro do Painel de Dicas) */
+.btn-confirmar {
+    width: 100%;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 18px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-top: 10px;
+}
+
+/* Botão de Emergência Flutuante Aprimorado */
+.btn-emergencia-fixo {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #ff0000 0%, #b30000 100%);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    z-index: 10000;
+    box-shadow: 0 6px 20px rgba(255, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    transition: transform 0.3s;
+    animation: pulse-vermelho 2s infinite;
+}
+
+.btn-emergencia-fixo:hover {
+    transform: scale(1.1);
+    color: white;
+}
+
+@keyframes pulse-vermelho {
+    0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(255, 0, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+}
+
+/* Mapa */
+#mapa { 
+    height: 350px; 
+    border-radius: 15px; 
+    margin-bottom: 20px; 
+    box-shadow: var(--shadow); 
+    border: 4px solid white; 
+}
+
+/* Cards de Hospitais (Resultado) */
+.hospital-card {
+    background: white; 
+    border-radius: 15px; 
+    padding: 20px; 
+    margin-bottom: 15px;
+    box-shadow: var(--shadow); 
+    border-left: 8px solid var(--accent);
+    animation: fadeIn 0.5s ease-out;
+}
+
+.hospital-card h3 { margin: 0 0 10px 0; font-size: 1.1rem; }
+
+.distancia-box {
+    display: flex; align-items: center; gap: 8px;
+    color: var(--accent); font-weight: bold; margin-bottom: 10px;
+}
+
+.btn-rota {
+    display: block; 
+    background: var(--success); 
+    color: white; 
+    text-align: center;
+    padding: 14px; 
+    text-decoration: none; 
+    border-radius: 10px; 
+    font-weight: bold; 
+    margin-top: 10px;
+    transition: 0.3s;
+}
+.btn-rota:hover { background: #218838; opacity: 0.9; }
+
+/* Animações */
+@keyframes fadeIn { 
+    from { opacity: 0; transform: translateY(10px); } 
+    to { opacity: 1; transform: translateY(0); } 
+}
